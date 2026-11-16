@@ -316,11 +316,10 @@ Get-Process |
     Select-Object -First 5 Name, Id, CPU
 ```
 
-CPU 누적 사용 시간이 가장 큰 프로세스 5개를 출력합니다.
+- CPU 누적 사용 시간이 가장 큰 프로세스 5개를 출력합니다.
+- 참고로 `CPU`는 현재 CPU 사용률(%)이 아니라 누적 CPU 사용 시간(초)입니다.
 
-참고로 `CPU`는 현재 CPU 사용률(%)이 아니라 누적 CPU 사용 시간(초)입니다.
-
-### 조건에 맞는 항목만 선택
+#### 🔹 조건에 맞는 항목만 선택
 
 ```powershell
 Get-Process |
@@ -329,7 +328,7 @@ Get-Process |
 
 CPU 누적 시간이 10초를 초과한 프로세스만 출력합니다.
 
-### 비교 연산자
+#### 🔹 비교 연산자
 
 | 연산자 | 의미 |
 |---|---|
@@ -342,7 +341,7 @@ CPU 누적 시간이 10초를 초과한 프로세스만 출력합니다.
 | `-like` | 와일드카드 패턴 비교 |
 | `-match` | 정규식 비교 |
 
-예제:
+#### 🔹 예제:
 
 ```powershell
 $x = 10
@@ -352,13 +351,13 @@ $x -gt 5
 $x -lt 20
 ```
 
-결과는 모두 True입니다.
+- 결과는 모두 True입니다.
 
 ---
 
-## 7. 변수와 환경 변수
+### 📌 7. 변수와 환경 변수
 
-### 일반 변수
+#### 🔹 일반 변수
 
 ```powershell
 $name = "CAD"
@@ -368,9 +367,9 @@ Write-Output $name
 Write-Output $count
 ```
 
-PowerShell 변수는 `$`로 시작합니다.
+- PowerShell 변수는 `$`로 시작합니다.
 
-### 문자열과 변수
+#### 🔹 문자열과 변수
 
 ```powershell
 $name = "CAD"
@@ -379,7 +378,7 @@ $name = "CAD"
 'Project: $name'
 ```
 
-결과:
+#### 🔹 결과:
 
 ```text
 Project: CAD
@@ -389,75 +388,72 @@ Project: $name
 - 큰따옴표 `" "` : 변수 값을 치환합니다.
 - 작은따옴표 `' '` : 문자 그대로 처리합니다.
 
-### 환경 변수 확인
+#### 🔹 환경 변수 확인
 
 ```powershell
 $env:PATH
 ```
 
-현재 PATH 환경 변수를 출력합니다.
+- 현재 PATH 환경 변수를 출력합니다.
 
-### 환경 변수 설정
+#### 🔹 환경 변수 설정
 
 ```powershell
 $env:MY_FLAG = "1"
 ```
 
-현재 PowerShell 세션에서 환경 변수를 설정합니다.
-
-이 설정은 영구적으로 저장되지 않습니다.
+- 현재 PowerShell 세션에서 환경 변수를 설정합니다.
+- 이 설정은 영구적으로 저장되지 않습니다.
 
 ---
 
-## 8. 프로그램과 프로세스 관리
+### 📌 8. 프로그램과 프로세스 관리
 
-### 실행 중인 프로세스 확인
+#### 🔹 실행 중인 프로세스 확인
 
 ```powershell
 Get-Process
 ```
 
-### 특정 프로세스 검색
+#### 🔹 특정 프로세스 검색
 
 ```powershell
 Get-Process | Where-Object ProcessName -like "*Visual*"
 ```
 
-### 프로그램 실행
+#### 🔹 프로그램 실행
 
 ```powershell
 Start-Process notepad.exe
 ```
 
-메모장을 실행합니다.
+- 메모장을 실행합니다.
 
-### 현재 폴더의 프로그램 실행
+#### 🔹 현재 폴더의 프로그램 실행
 
 ```powershell
 .\test.exe
 ```
 
-PowerShell에서는 현재 폴더의 실행 파일을 실행할 때 `.\`를 붙이는 것이 일반적입니다.
+- PowerShell에서는 현재 폴더의 실행 파일을 실행할 때 `.\`를 붙이는 것이 일반적입니다.
 
-### 공백이 있는 경로의 프로그램 실행
+#### 🔹 공백이 있는 경로의 프로그램 실행
 
 ```powershell
 & "C:\Program Files\CMake\bin\cmake.exe" --version
 ```
 
-`&`는 호출 연산자(Call Operator)입니다.
+- `&`는 호출 연산자(Call Operator)입니다.
+- 문자열로 지정한 프로그램 경로를 실행할 때 사용합니다.
 
-문자열로 지정한 프로그램 경로를 실행할 때 사용합니다.
-
-### 프로세스 종료
+#### 🔹 프로세스 종료
 
 ```powershell
 Stop-Process -Id 1234
 ```
 
-프로세스 ID가 1234인 프로그램을 종료합니다.
-
-종료하기 전에 다음 명령으로 확인합니다.
+- 프로세스 ID가 1234인 프로그램을 종료합니다.
+- 종료하기 전에 다음 명령으로 확인합니다.
 
 ```powershell
 Get-Process -Id 1234
@@ -465,32 +461,32 @@ Get-Process -Id 1234
 
 ---
 
-## 9. C++ / CMake 개발에서 사용하는 명령
+### 📌 9. C++ / CMake 개발에서 사용하는 명령
 
-### CMake 프로젝트 구성
+#### 🔹 CMake 프로젝트 구성
 
 ```powershell
 cmake -S . -B build
 ```
 
-옵션:
+#### 🔹 옵션:
 
 - `-S .` : 현재 폴더를 소스 폴더로 지정
 - `-B build` : build 폴더에 빌드 파일 생성
 
-### Release 빌드
+#### 🔹 Release 빌드
 
 ```powershell
 cmake --build build --config Release
 ```
 
-### Debug 빌드
+#### 🔹 Debug 빌드
 
 ```powershell
 cmake --build build --config Debug
 ```
 
-### 병렬 빌드
+#### 🔹 병렬 빌드
 
 ```powershell
 cmake --build build --config Release --parallel 8
@@ -498,28 +494,24 @@ cmake --build build --config Release --parallel 8
 
 `--parallel 8`은 최대 8개의 병렬 작업으로 빌드하도록 요청합니다.
 
-### 빌드 후 실행 코드 확인
+#### 🔹 빌드 후 실행 코드 확인
 
 ```powershell
 $LASTEXITCODE
 ```
 
-마지막으로 실행한 외부 프로그램의 종료 코드를 확인합니다.
-
-일반적으로:
-
-- `0` : 정상 종료
-- `0` 이외 : 오류 또는 비정상 종료
-
-단, 정확한 의미는 프로그램마다 다릅니다.
+- 마지막으로 실행한 외부 프로그램의 종료 코드를 확인합니다.
+- 일반적으로:
+  - `0` : 정상 종료
+  - `0` 이외 : 오류 또는 비정상 종료
+- 단, 정확한 의미는 프로그램마다 다릅니다.
 
 ---
 
-## 10. PowerShell 스크립트 실행
+### 📌 10. PowerShell 스크립트 실행
 
-PowerShell 스크립트 파일의 확장자는 `.ps1`입니다.
-
-예를 들어 `build.ps1` 파일에 다음 내용을 저장할 수 있습니다.
+- PowerShell 스크립트 파일의 확장자는 `.ps1`입니다.
+- 예를 들어 `build.ps1` 파일에 다음 내용을 저장할 수 있습니다.
 
 ```powershell
 Write-Output "Build Start"
@@ -530,27 +522,25 @@ cmake --build build --config Release
 Write-Output "Build Finished"
 ```
 
-### 스크립트 실행
+#### 🔹 스크립트 실행
 
 ```powershell
 .\build.ps1
 ```
 
-### 실행 정책 확인
+#### 🔹 실행 정책 확인
 
 ```powershell
 Get-ExecutionPolicy -List
 ```
-
-PowerShell은 실행 정책에 따라 스크립트 실행을 제한할 수 있습니다.
-
-정책을 변경하기 전에 스크립트의 출처와 내용을 확인해야 합니다.
+- PowerShell은 실행 정책에 따라 스크립트 실행을 제한할 수 있습니다.
+- 정책을 변경하기 전에 스크립트의 출처와 내용을 확인해야 합니다.
 
 ---
 
-## 11. 오류 처리
+### 📌 11. 오류 처리
 
-### try / catch
+#### 🔹 try / catch
 
 ```powershell
 try {
@@ -561,35 +551,33 @@ catch {
 }
 ```
 
-설명:
-
+#### 🔹 설명:
 - `try` : 오류가 발생할 수 있는 작업
 - `catch` : 오류가 발생했을 때 실행
 - `-ErrorAction Stop` : 오류를 중단 오류로 처리
 - `$_` : catch 내부에서는 현재 오류 정보
 
-### 명령 실행 성공 여부
+#### 🔹 명령 실행 성공 여부
 
 ```powershell
 $?
 ```
 
-직전 PowerShell 명령의 성공 여부를 나타냅니다.
+- 직전 PowerShell 명령의 성공 여부를 나타냅니다.
+  - `True` : 성공
+  - `False` : 실패
 
-- `True` : 성공
-- `False` : 실패
-
-### 외부 프로그램 종료 코드
+#### 🔹 외부 프로그램 종료 코드
 
 ```powershell
 $LASTEXITCODE
 ```
 
-CMake, Python, C++ 실행 파일 등의 종료 코드를 확인할 때 사용합니다.
+- CMake, Python, C++ 실행 파일 등의 종료 코드를 확인할 때 사용합니다.
 
 ---
 
-## 12. CMD와 PowerShell의 차이
+### 📌 12. CMD와 PowerShell의 차이
 
 | 기능 | CMD | PowerShell |
 |---|---|---|
@@ -603,74 +591,72 @@ CMake, Python, C++ 실행 파일 등의 종료 코드를 확인할 때 사용합
 | 현재 폴더 프로그램 실행 | `test.exe` | `.\test.exe` |
 | 화면 지우기 | `cls` | `cls` |
 
-PowerShell은 CMD와 일부 명령어가 비슷하지만,
-내부적으로 객체 기반 명령어를 사용합니다.
+- PowerShell은 CMD와 일부 명령어가 비슷하지만, 내부적으로 객체 기반 명령어를 사용합니다.
 
 ---
 
-## 13. 출력 리디렉션
+### 📌 13. 출력 리디렉션
 
-### 출력을 파일에 저장
+#### 🔹 출력을 파일에 저장
 
 ```powershell
 Get-Process > .\process.txt
 ```
 
-기존 파일이 있으면 덮어씁니다.
+- 기존 파일이 있으면 덮어씁니다.
 
-### 파일 끝에 추가
+#### 🔹 파일 끝에 추가
 
 ```powershell
 Get-Date >> .\process.txt
 ```
 
-기존 파일 내용 뒤에 추가합니다.
+- 기존 파일 내용 뒤에 추가합니다.
 
-### 출력과 오류를 함께 저장
+#### 🔹 출력과 오류를 함께 저장
 
 ```powershell
 .\test.exe *> .\result.log
 ```
 
-PowerShell의 모든 출력 스트림을 파일로 리디렉션합니다.
-
-단, 외부 프로그램의 출력 인코딩과 스트림 처리에는 버전별 차이가 있을 수 있습니다.
+- PowerShell의 모든 출력 스트림을 파일로 리디렉션합니다.
+- 단, 외부 프로그램의 출력 인코딩과 스트림 처리에는 버전별 차이가 있을 수 있습니다.
 
 ---
 
-## 14. 도움말과 명령어 검색
+### 📌 14. 도움말과 명령어 검색
 
-### 명령어 도움말
+#### 🔹 명령어 도움말
 
 ```powershell
 Get-Help Get-ChildItem
 ```
 
-### 사용 예제 확인
+#### 🔹 사용 예제 확인
 
 ```powershell
 Get-Help Get-ChildItem -Examples
 ```
 
-### 상세 도움말
+#### 🔹 상세 도움말
 
 ```powershell
 Get-Help Get-ChildItem -Detailed
 ```
 
-### 관련 명령어 검색
+#### 🔹 관련 명령어 검색
 
 ```powershell
 Get-Command *Process*
 ```
 
-### 별칭 확인
+#### 🔹 별칭 확인
 
 ```powershell
 Get-Alias ls
 ```
 
-### PowerShell 버전 확인
+#### 🔹 PowerShell 버전 확인
 
 ```powershell
 $PSVersionTable.PSVersion
@@ -678,7 +664,7 @@ $PSVersionTable.PSVersion
 
 ---
 
-## 15. 가장 먼저 기억할 명령어 10개
+### 📌 15. 가장 먼저 기억할 명령어 10개
 
 | 명령어 | 용도 |
 |---|---|
@@ -695,16 +681,19 @@ $PSVersionTable.PSVersion
 
 ---
 
-## 주의 사항
+### 📌 주의 사항
 
-1. `Remove-Item -Recurse -Force`는 대량의 파일을 삭제할 수 있습니다.
-2. 삭제하기 전에 `-WhatIf`로 작업 대상을 확인하는 것이 좋습니다.
-3. `Set-Content`와 `>`는 기존 파일 내용을 덮어쓸 수 있습니다.
-4. `Stop-Process`는 실행 중인 프로그램을 강제로 종료할 수 있습니다.
-5. 외부에서 받은 `.ps1` 파일은 내용을 확인한 후 실행해야 합니다.
-6. Windows PowerShell 5.1과 PowerShell 7은 인코딩 및 일부 명령 동작이 다를 수 있습니다.
+- 1. `Remove-Item -Recurse -Force`는 대량의 파일을 삭제할 수 있습니다.
+- 2. 삭제하기 전에 `-WhatIf`로 작업 대상을 확인하는 것이 좋습니다.
+- 3. `Set-Content`와 `>`는 기존 파일 내용을 덮어쓸 수 있습니다.
+- 4. `Stop-Process`는 실행 중인 프로그램을 강제로 종료할 수 있습니다.
+- 5. 외부에서 받은 `.ps1` 파일은 내용을 확인한 후 실행해야 합니다.
+- 6. Windows PowerShell 5.1과 PowerShell 7은 인코딩 및 일부 명령 동작이 다를 수 있습니다.
 
 ---
 
-**핵심:** PowerShell 명령어를 모두 외울 필요는 없습니다.
-`Get-Help`, `Get-Command`, `Get-Member`를 활용하면 필요한 명령어와 객체 속성을 확인할 수 있습니다.
+- **핵심:** PowerShell 명령어를 모두 외울 필요는 없습니다.
+- `Get-Help`, `Get-Command`, `Get-Member`를 활용하면 필요한 명령어와 객체 속성을 확인할 수 있습니다.
+
+---
+
