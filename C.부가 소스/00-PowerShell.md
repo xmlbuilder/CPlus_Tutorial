@@ -262,57 +262,53 @@ Select-String -Path .\*.log -Pattern "error"
 
 - 현재 폴더의 log 파일에서 error가 포함된 줄을 출력합니다.
 
-### 하위 폴더까지 내용 검색
+#### 🔹 하위 폴더까지 내용 검색
 
 ```powershell
 Get-ChildItem . -Recurse -File -Filter *.cpp |
     Select-String -Pattern "NurbsCurve"
 ```
 
-모든 cpp 파일에서 NurbsCurve 문자열을 검색합니다.
+- 모든 cpp 파일에서 NurbsCurve 문자열을 검색합니다.
 
-### 큰 파일 검색
+#### 🔹 큰 파일 검색
 
 ```powershell
 Get-ChildItem . -Recurse -File |
     Where-Object { $_.Length -gt 100MB }
 ```
-
-100MB보다 큰 파일만 검색합니다.
-
-여기서:
-
-- `$_` : 현재 처리 중인 파일
-- `.Length` : 파일 크기(Byte)
-- `-gt` : 초과(Greater Than)
-- `100MB` : 100메가바이트
+- 100MB보다 큰 파일만 검색합니다.
+- 여기서:
+  - `$_` : 현재 처리 중인 파일
+  - `.Length` : 파일 크기(Byte)
+  - `-gt` : 초과(Greater Than)
+  - `100MB` : 100메가바이트
 
 ---
 
-## 6. 파이프라인과 객체 처리
+### 📌 6. 파이프라인과 객체 처리
 
-PowerShell에서 `|`는 앞 명령어의 결과를 다음 명령어로 전달합니다.
+- PowerShell에서 `|`는 앞 명령어의 결과를 다음 명령어로 전달합니다.
 
 ```powershell
 Get-Process | Sort-Object CPU -Descending
 ```
 
-실행 순서:
+- 실행 순서:
+  - 1. `Get-Process` : 프로세스 목록을 가져옵니다.
+  - 2. `|` : 가져온 목록을 다음 명령어에 전달합니다.
+  - 3. `Sort-Object CPU` : CPU 속성을 기준으로 정렬합니다.
+  - 4. `-Descending` : 큰 값부터 정렬합니다.
 
-1. `Get-Process` : 프로세스 목록을 가져옵니다.
-2. `|` : 가져온 목록을 다음 명령어에 전달합니다.
-3. `Sort-Object CPU` : CPU 속성을 기준으로 정렬합니다.
-4. `-Descending` : 큰 값부터 정렬합니다.
-
-### 필요한 속성만 출력
+#### 🔹 필요한 속성만 출력
 
 ```powershell
 Get-Process | Select-Object Name, Id, CPU
 ```
 
-프로세스 이름, ID, CPU 시간만 표시합니다.
+- 프로세스 이름, ID, CPU 시간만 표시합니다.
 
-### 상위 5개 출력
+#### 🔹 상위 5개 출력
 
 ```powershell
 Get-Process |
